@@ -1,0 +1,10 @@
+{
+  "name": "autark-bench",
+  "version": "1.0.0",
+  "description": "Autark Autonomous Engine - Benchmarking & Performance Infrastructure",
+  "main": "src/system/stress_runner.ts",
+  "scripts": {
+    "test": "node node_modules/ts-node/dist/bin.js src/system/stress_runner.ts"
+  },
+  "dependencies": {}
+}
