@@ -3,6 +3,7 @@ import { spawn } from 'child_process';
 
 const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
 const DURATION_MS = process.env.SHADOW_DURATION_MS ? parseInt(process.env.SHADOW_DURATION_MS) : SIX_HOURS_MS;
+let shutdownRequested = false;
 
 console.log(`=========================================`);
 console.log(`STAGE 13: SHADOW PRODUCTION VALIDATION`);
@@ -31,6 +32,9 @@ child.on('error', (err) => {
 });
 
 child.on('exit', (code) => {
+  if (shutdownRequested) {
+    return;
+  }
   if (code !== 0) {
     console.error(`❌ Shadow Production crashed with code ${code}`);
     process.exit(1);
@@ -39,6 +43,7 @@ child.on('exit', (code) => {
 
 // Run for the duration, then gracefully terminate
 setTimeout(() => {
+  shutdownRequested = true;
   console.log(`\n=========================================`);
   console.log(`✅ Shadow Production Endurance Run Complete.`);
   console.log(`Shutting down organism...`);
