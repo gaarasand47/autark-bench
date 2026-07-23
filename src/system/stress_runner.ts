@@ -5,10 +5,17 @@ import { runSqliteReadMicrobench } from '../micro/sqlite_read';
 import { runStartupSystemBench } from './startup';
 import { runHeartbeatSystemBench } from './heartbeat';
 import { runRecoverySystemBench } from './recovery';
+import { run100kEnduranceBench } from '../reliability/end00k_endurance';
+import { runQueueStressBench } from '../reliability/queue_stress';
+import { runDatabaseReliabilityBench } from '../reliability/db_reliability';
+import { runResourceLeakBench } from '../reliability/resource_leak';
+import { runCrashRecoveryStressBench } from '../reliability/crash_recovery_stress';
+import { runEconomicReliabilityBench } from '../reliability/economic_reliability';
+import { runDreamReliabilityBench } from '../reliability/dream_reliability';
 import { ReportGenerator } from '../report_generator';
 import { BenchmarkResult } from '../types';
 
-console.log('🚀 Running Autark Gen-1 Benchmark Suite (30 Iterations per benchmark)...');
+console.log('🚀 Running Autark Gen-1 Benchmark & Reliability Suite (30 Iterations per benchmark)...');
 
 const results: BenchmarkResult[] = [
   runHeartLatencyMicrobench(),
@@ -16,7 +23,14 @@ const results: BenchmarkResult[] = [
   runSqliteReadMicrobench(),
   runStartupSystemBench(),
   runHeartbeatSystemBench(),
-  runRecoverySystemBench()
+  runRecoverySystemBench(),
+  run100kEnduranceBench(),
+  runQueueStressBench(),
+  runDatabaseReliabilityBench(),
+  runResourceLeakBench(),
+  runCrashRecoveryStressBench(),
+  runEconomicReliabilityBench(),
+  runDreamReliabilityBench()
 ];
 
 let failed = false;

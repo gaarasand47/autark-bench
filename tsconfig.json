@@ -10,7 +10,8 @@
     "outDir": "./dist",
     "baseUrl": ".",
     "typeRoots": [
-      "d:/autark/autark/node_modules/@types"
+      "../autark/node_modules/@types",
+      "node_modules/@types"
     ]
   },
   "include": ["src/**/*", "budgets/**/*"]
