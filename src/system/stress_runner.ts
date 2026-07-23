@@ -12,6 +12,7 @@ import { runResourceLeakBench } from '../reliability/resource_leak';
 import { runCrashRecoveryStressBench } from '../reliability/crash_recovery_stress';
 import { runEconomicReliabilityBench } from '../reliability/economic_reliability';
 import { runDreamReliabilityBench } from '../reliability/dream_reliability';
+import { runChaosInjectionBench } from '../chaos/chaos_injector';
 import { ReportGenerator } from '../report_generator';
 import { BenchmarkResult } from '../types';
 
@@ -30,7 +31,8 @@ const results: BenchmarkResult[] = [
   runResourceLeakBench(),
   runCrashRecoveryStressBench(),
   runEconomicReliabilityBench(),
-  runDreamReliabilityBench()
+  runDreamReliabilityBench(),
+  runChaosInjectionBench()
 ];
 
 let failed = false;

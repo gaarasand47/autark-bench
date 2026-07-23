@@ -4,7 +4,8 @@
   "description": "Autark Autonomous Engine - Benchmarking & Performance Infrastructure",
   "main": "src/system/stress_runner.ts",
   "scripts": {
-    "test": "node node_modules/ts-node/dist/bin.js src/system/stress_runner.ts"
+    "test": "node ../autark/node_modules/ts-node/dist/bin.js src/system/stress_runner.ts",
+    "test:live-chaos": "node ../autark/node_modules/ts-node/dist/bin.js src/chaos/run_live.ts"
   },
   "dependencies": {}
 }
