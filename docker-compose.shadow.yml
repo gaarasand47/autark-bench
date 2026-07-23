@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  shadow-production:
+    image: node:22-bookworm
+    working_dir: /app/autark-bench
+    volumes:
+      - ../autark:/app/autark
+      - .:/app/autark-bench
+    environment:
+      - NODE_ENV=production
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SHADOW_DURATION_MS=21600000
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL}
+      - OPENAI_MODEL=${OPENAI_MODEL}
+    command: >
+      bash -c "
+      cd /app/autark && npm install --include=dev && npm rebuild better-sqlite3 &&
+      cd /app/autark-bench && ../autark/node_modules/ts-node/dist/bin.js src/system/shadow_production.ts
+      "

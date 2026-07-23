@@ -21,7 +21,8 @@ const child = spawn(/^win/.test(process.platform) ? 'npm.cmd' : 'npm', ['run', '
     // We enforce an empty private key so signing is physically impossible at the provider level too
     WALLET_PRIVATE_KEY: '' 
   },
-  stdio: 'inherit'
+  stdio: 'inherit',
+  shell: true
 });
 
 child.on('error', (err) => {
